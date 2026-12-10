@@ -13,7 +13,7 @@ import re
 
 from changedetectionio.plugin_api import hookimpl
 
-__version__ = '0.1.0'
+__version__ = '0.1.2'
 
 # The first changedetection.io whose skins can bring a stylesheet, which this one does
 MINIMUM_APP_VERSION = '0.71.2'

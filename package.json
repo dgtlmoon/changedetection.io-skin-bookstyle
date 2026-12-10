@@ -1,6 +1,6 @@
 {
   "name": "changedetection.io-skin-bookstyle",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "private": true,
   "description": "Builds the skin's stylesheet from scss/ into the package",
   "license": "Apache-2.0",

@@ -4,8 +4,8 @@ The "bookish" look for [changedetection.io](https://changedetection.io): quiet p
 gold accent, Newsreader for headings, Hanken Grotesk for text and IBM Plex Mono for code and addresses.
 Light and dark.
 
-![The watch list, light](docs/watch-list-light.png)
-![The watch list, dark](docs/watch-list-dark.png)
+![The watch list, light](https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-bookstyle/master/docs/watch-list-light.png)
+![The watch list, dark](https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-bookstyle/master/docs/watch-list-dark.png)
 
 A skin is a YAML file of values for changedetection.io's own CSS variables, plus its fonts.
 changedetection.io checks every value and writes that stylesheet itself. What the variables do not reach
