@@ -1,0 +1,111 @@
+@use 'settings' as *;
+
+// A row's actions as plain links that are always there (the app's own are buttons that show as the row is pointed
+// at): the diff (or the preview) first, then Edit, then recheck as an icon at the very end. Only how they look
+// and their order, the elements stay buttons and links.
+#{$skin} .watch-table td.buttons {
+  // The size of the rest of the row (the app's buttons are set smaller)
+  font-size: var(--font-size-table);
+
+  // Always there, not only as the row is pointed at
+  > div > *,
+  * {
+    opacity: 1;
+  }
+
+  white-space: nowrap;
+
+  > div {
+    display: flex;
+    align-items: center;
+    // Against the right edge: recheck is in every row, so it and Edit line up down the list
+    width: 100%;
+    justify-content: flex-end;
+    gap: 14px;
+
+    > * {
+      order: 1;
+    }
+  }
+
+  .cdio-btn {
+    height: auto;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    color: var(--color-watch-table-row-text);
+    font-size: inherit;
+    font-weight: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+
+    &:hover {
+      border-color: transparent;
+      background: transparent;
+      color: var(--color-link);
+    }
+  }
+
+  .history-link,
+  .preview-link {
+    order: 0;
+  }
+
+  .edit-link {
+    color: var(--color-watch-table-quiet-text);
+  }
+
+  .recheck {
+    order: 2;
+    text-decoration: none;
+
+    // Still read out
+    .btn-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    // The icon, and the empty element that holds its place until a script draws it: the same size, or the
+    // column grows as the page finishes loading and the whole list moves
+    svg,
+    i[data-feather] {
+      display: inline-block;
+      width: 17px;
+      height: 17px;
+    }
+  }
+
+  // On a phone the actions are hit with a finger: each with room around its word that is part of what
+  // can be hit, and a bigger recheck icon
+  @media (max-width: 767px) {
+    > div {
+      gap: 6px;
+    }
+
+    .cdio-btn {
+      padding: 10px 11px;
+    }
+
+    // The last one ends on the card's right edge, its padding is outside it
+    .recheck {
+      margin-right: -11px;
+
+      svg,
+      i[data-feather] {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+}
+
+// A watch with an unread change: its title is bold (the heaviest the title font ships), as well as the gold dot
+// before it. Only the title, the rest of the row stays regular.
+#{$skin} .watch-table tbody tr.unviewed .watch-title {
+  font-weight: 600;
+}

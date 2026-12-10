@@ -1,0 +1,401 @@
+# Bookstyle: the "bookish" redesign of changedetection.io as a skin. Quiet paper and ink, one gold
+# accent, Newsreader for headings, Hanken Grotesk for text and IBM Plex Mono for code and addresses.
+#
+# Each key is a CSS variable of changedetection.io without its leading "--"
+# (static/styles/scss/parts/_variables.scss). Quote colours: a bare # starts a YAML comment.
+#
+# The palette, every value below is one of these:
+#              light      dark
+#   page       #E5E2DA    #14130E   the page itself
+#   paper      #EFEDE8    #14130E   inputs, hover
+#   soft       #F7F5F0    #1E1C16   panels, tables, the sidebar
+#   ink        #26251F    #EFEDE8   text, the main button
+#   muted      #64635A    #A7A49A   secondary text
+#   rule       #BDB9AE    #3F3D33   borders
+#   gold       #765B14    #D9B860   links, what changed       (soft: #EFE5C8 / #2E2716)
+#   ok         #36583F    #9CC2A6   checking, in stock        (soft: #E0E9DE / #1E2A21)
+#   err        #913B2B    #E59B88   errors, delete            (soft: #F1DFD8 / #33201B)
+id: bookstyle
+name: Bookstyle
+description: Quiet paper and ink with one gold accent. Newsreader headings, Hanken Grotesk text.
+# A few words, shown under the skin's picture where a skin is chosen, and the picture (bookstyle/screenshot.png).
+# Both need a changedetection.io that knows these keys.
+short_description: For lovers of fine print and good books
+screenshot: screenshot.png
+author: Leigh Morresi and the changedetection.io contributors
+homepage: https://changedetection.io
+skin_format: 1
+
+# All three under the SIL Open Font License 1.1, their licence texts are beside them in bookstyle/.
+# Hanken Grotesk and Newsreader are cut down to Latin, Greek and Cyrillic; other scripts fall back
+# to the next font of the list.
+fonts:
+  # Stops at 600: what the app sets in bold comes out semibold, nothing on a page of this skin is heavier
+  # Under a name of the skin's own: changedetection.io ships Hanken Grotesk too, with every weight, and by
+  # the same name its bold would be used here in place of this file's semibold
+  - family: Bookstyle Text
+    file: hanken-grotesk.woff2
+    weight: "100 600"
+    style: normal
+    # On every page, so fetched before the page is drawn: no first draw in a fallback font
+    preload: true
+  - family: Newsreader
+    file: newsreader.woff2
+    weight: "200 600"
+    style: normal
+    preload: true
+  - family: Newsreader
+    file: newsreader-italic.woff2
+    weight: "200 600"
+    style: italic
+  - family: IBM Plex Mono
+    file: ibm-plex-mono.woff2
+    weight: "400"
+    style: normal
+    preload: true
+  - family: IBM Plex Mono
+    file: ibm-plex-mono-medium.woff2
+    weight: "500 700"
+    style: normal
+
+# What the variables below do not reach: the outlined labels, the wide add form
+# and the tabs. Built from scss/ with `npm run build` (needs a changedetection.io that lets a skin bring one)
+stylesheet: skin.css
+
+# The browser tab's icon: the app's own mark in dark brown on paper, in place of the blue one
+brand:
+  favicon: favicon.svg
+
+layout:
+  # A status pill per row (Changed, No change, Error ...), as the design has it
+  watchlist_status_column: true
+  # The page's address in small monospace under its title
+  watchlist_url_under_title: true
+  # Save, with a disk icon
+  button_icons: true
+
+# Both light and dark mode
+tokens:
+  font-family-base: "Bookstyle Text, Helvetica Neue, Helvetica, Arial, sans-serif"
+  font-family-heading: "Newsreader, Cormorant Garamond, Georgia, serif"
+  font-family-mono: "IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace"
+  # 15px
+  body-main-text-size: 0.9375rem
+  # Web addresses: shown in the list, typed in a watch's address field or the import list
+  font-family-url: "IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace"
+  common-round-border: 12px
+
+  # Column headings: the app's own small, spaced capitals, here in gold (set per mode below) and a medium weight
+  font-weight-table-thead: 500
+
+  # The watch list: the app's own sizes (14px text, 17px titles), each watch's title in the heading serif
+  font-family-watch-title: "Newsreader, Cormorant Garamond, Georgia, serif"
+  letter-spacing-watch-title: -0.01em
+  # The status pill: regular
+  font-weight-watch-state: 400
+  # Unread is the gold dot and a bold title (the title is in the stylesheet), the rest of the row is regular
+  font-weight-watch-unviewed: 400
+  padding-block-table-row: 0.8rem
+  text-align-watch-title-heading: left
+
+  # All text a touch tighter, and roomier buttons
+  letter-spacing-base: -0.01em
+  padding-block-button: 0.5em
+  padding-inline-button: 1.1em
+
+  # Boxes have a plain line around them, and an unread change a gold dot before its title
+  # (also from a newer changedetection.io)
+  border-style-on-page: solid
+  # The watch list and the groups list stand on the page by themselves: the table is the panel, no box around it
+  color-background-list-box: transparent
+  color-border-list-box: transparent
+  padding-list-box: 0
+  size-unread-dot: 7px
+
+  # The greys, from ink to paper: whatever still reaches for one of them stays in the family
+  color-grey-50: "#14130E"
+  color-grey-100: "#1E1C16"
+  color-grey-200: "#26251F"
+  color-grey-300: "#3F3D33"
+  color-grey-325: "#4A483E"
+  color-grey-350: "#55534A"
+  color-grey-400: "#64635A"
+  color-grey-500: "#7C7A70"
+  color-grey-600: "#A7A49A"
+  color-grey-700: "#BDB9AE"
+  color-grey-750: "#D2CFC5"
+  color-grey-800: "#E0DDD5"
+  color-grey-850: "#EFEDE8"
+  color-grey-900: "#F7F5F0"
+
+  highlight-trigger-text-bg-color: "#C9A94A"
+  highlight-blocked-text-bg-color: "#C0604C"
+
+# Light mode only
+light:
+  # The page: the paper tone one step darker, so the panels on it stand out. Flat, no gradient
+  color-background-page: "#E5E2DA"
+  color-background-gradient-first: "#E5E2DA"
+  color-background-gradient-second: "#E5E2DA"
+  color-background-gradient-third: "#E5E2DA"
+  color-text-on-page: "#26251F"
+  # The box around the watch list and other pages: a solid panel on the paper, as the design has it
+  color-border-on-page: "#BDB9AE"
+  color-background-on-page: "#F7F5F0"
+
+  color-background: "#F7F5F0"
+  # Needs a changedetection.io that has it, like the column heading variables above
+  color-border-panel: rgba(189, 185, 174, 0.7)
+  color-text: "#26251F"
+  # Ticked checkboxes and radio buttons in ink (needs a newer changedetection.io)
+  color-accent-input: "#26251F"
+  color-link: "#765B14"
+  color-menu-accent: "#765B14"
+  color-api-key: "#765B14"
+  color-background-code: "#EFEDE8"
+  color-dark-red: "#913B2B"
+  color-light-red: "#913B2B"
+  color-error-input: "#F1DFD8"
+  color-warning: "#913B2B"
+  color-link-new-version: "#913B2B"
+
+  color-table-background: "#F7F5F0"
+  color-table-stripe: "#F7F5F0"
+  color-background-table-thead: "#F7F5F0"
+  color-text-table-thead: "#765B14"
+  color-border-table-cell: rgba(189, 185, 174, 0.45)
+  color-border-watch-table-cell: rgba(189, 185, 174, 0.45)
+  color-table-line: rgba(189, 185, 174, 0.45)
+  color-watch-table-row-text: "#26251F"
+  # The row icons and the Checked time step back, the title and the Changed time carry the row
+  color-watch-table-icon: "#64635A"
+  color-watch-table-quiet-text: "#64635A"
+  watchlist-row-selected: "#EFE5C8"
+  watchlist-row-hover: "#EFEDE8"
+
+  color-text-tab: "#55534A"
+  color-background-tab: rgba(189, 185, 174, 0.45)
+  color-background-tab-hover: rgba(189, 185, 174, 0.8)
+  color-text-tab-active: "#26251F"
+  color-text-subtab: "#64635A"
+  color-background-subtabs: rgba(189, 185, 174, 0.3)
+  color-background-subtab-hover: rgba(189, 185, 174, 0.45)
+
+  # Ink buttons with paper text; the others are the palette's darker tones so the same text reads on them
+  color-text-button: "#F7F5F0"
+  color-text-button-error: "#F7F5F0"
+  color-text-button-warning: "#F7F5F0"
+  color-background-button-primary: "#26251F"
+  color-background-button-secondary: "#55534A"
+  # The actions on ticked watches (needs a newer changedetection.io)
+  color-background-button-bulk: "#55534A"
+  # Cancel and other quiet buttons: a step off the panel, with the text colour (the second needs a newer changedetection.io)
+  color-background-button-cancel: "#E0DDD5"
+  color-text-button-cancel: "#26251F"
+  color-background-button-green: "#36583F"
+  color-background-button-success: "#36583F"
+  color-background-button-red: "#913B2B"
+  color-background-button-error: "#913B2B"
+  color-background-button-warning: "#913B2B"
+  color-background-button-tag: "#64635A"
+  color-background-button-tag-active: "#26251F"
+  color-background-snapshot-age: "#EFE5C8"
+  color-error-background-snapshot-age: "#913B2B"
+  color-error-text-snapshot-age: "#F7F5F0"
+
+  # The messages that slide in after an action: the palette's status colours (needs a newer changedetection.io)
+  color-background-toast: "#F7F5F0"
+  color-toast-success: "#36583F"
+  color-toast-error: "#913B2B"
+  color-toast-warning: "#765B14"
+  color-toast-info: "#45596B"
+
+  # Price and stock history: the palette's green and brick red, the band of the usual range, and the list row
+  # the graph opens in (paper, no gradient)
+  color-stock-in: "#36583F"
+  color-stock-out: "#913B2B"
+  color-price-graph-band: rgba(100, 99, 90, 0.14)
+  color-background-restock-inline-first: "#EFEDE8"
+  color-background-restock-inline-second: "#EFEDE8"
+  color-border-restock-inline: "#BDB9AE"
+  color-text-restock-inline: "#26251F"
+
+  color-text-messages: "#26251F"
+  color-background-messages-message: "#E0E9DE"
+  color-background-messages-error: "#F1DFD8"
+  color-background-messages-notice: "#EFE5C8"
+  color-border-notification: "#BDB9AE"
+
+  color-background-checkbox-operations: rgba(247, 245, 240, 0.94)
+  color-text-legend: "#26251F"
+  color-last-checked: "#64635A"
+  color-text-footer: "#64635A"
+
+  color-text-watch-tag-list: "#64635A"
+  color-background-new-watch-form: "#F7F5F0"
+  color-background-new-watch-input: "#EFEDE8"
+  color-background-new-watch-input-transparent: rgba(239, 237, 232, 0.6)
+
+  color-border-input: "#BDB9AE"
+  color-shadow-input: rgba(189, 185, 174, 0.45)
+  color-background-input: "#EFEDE8"
+  color-text-input-description: "#64635A"
+  color-text-input-placeholder: "#64635A"
+
+  color-text-menu-heading: "#26251F"
+  color-text-menu-link: "#64635A"
+  color-background-menu-link-hover: "#EFEDE8"
+  color-text-menu-link-hover: "#26251F"
+  color-shadow-jump: "#BDB9AE"
+  color-icon-github: "#26251F"
+
+  color-sidebar-bg: "#F7F5F0"
+  # The rail at rest: a panel with an edge (needs a changedetection.io that has these two)
+  color-background-rail: "#F7F5F0"
+  color-border-rail: rgba(189, 185, 174, 0.7)
+  color-sidebar-text: "#26251F"
+  color-sidebar-shadow: 10px 0 30px rgba(20, 19, 14, 0.09)
+  color-sidebar-item-hover-bg: "#E5E2DA"
+  color-sidebar-item-active-bg: "#EFE5C8"
+  color-background-drawer-badge: "#EFE5C8"
+
+  color-watch-state-same: "#64635A"
+  color-watch-state-changed: "#765B14"
+  color-watch-state-error: "#913B2B"
+  color-watch-table-error: "#913B2B"
+  color-watch-state-paused: "#64635A"
+  color-watch-state-queued: "#45596B"
+  color-watch-state-checking: "#36583F"
+  # The header's "Running" dot: a green dark enough to be seen on paper
+  color-status-live: "#2F7D46"
+
+# Dark mode only
+dark:
+  color-background-page: "#14130E"
+  color-background-gradient-first: "#14130E"
+  color-background-gradient-second: "#14130E"
+  color-background-gradient-third: "#14130E"
+  color-text-on-page: "#EFEDE8"
+  color-border-on-page: "#3F3D33"
+  color-background-on-page: "#1E1C16"
+
+  color-background: "#1E1C16"
+  # Needs a changedetection.io that has it, like the column heading variables above
+  color-border-panel: rgba(63, 61, 51, 0.9)
+  color-text: "#EFEDE8"
+  color-accent-input: "#EFEDE8"
+  color-link: "#D9B860"
+  color-menu-accent: "#D9B860"
+  color-api-key: "#D9B860"
+  color-background-code: "#14130E"
+  color-dark-red: "#E59B88"
+  color-light-red: "#E59B88"
+  color-error-input: "#33201B"
+  color-warning: "#E59B88"
+  color-link-new-version: "#E59B88"
+  color-text-notification-setup-error: "#E59B88"
+
+  color-table-background: "#1E1C16"
+  color-table-stripe: "#1E1C16"
+  color-background-table-thead: "#1E1C16"
+  color-text-table-thead: "#D9B860"
+  color-border-table-cell: rgba(63, 61, 51, 0.6)
+  color-border-watch-table-cell: rgba(63, 61, 51, 0.6)
+  color-table-line: rgba(63, 61, 51, 0.6)
+  color-watch-table-row-text: "#EFEDE8"
+  # The row icons and the Checked time step back, the title and the Changed time carry the row
+  color-watch-table-icon: "#A7A49A"
+  color-watch-table-quiet-text: "#A7A49A"
+  watchlist-row-selected: "#2E2716"
+  watchlist-row-hover: "#14130E"
+
+  color-text-tab: "#A7A49A"
+  color-background-tab: rgba(63, 61, 51, 0.45)
+  color-background-tab-hover: rgba(63, 61, 51, 0.9)
+  color-text-tab-active: "#EFEDE8"
+  color-text-subtab: "#A7A49A"
+  color-background-subtabs: rgba(63, 61, 51, 0.45)
+  color-background-subtab-hover: rgba(63, 61, 51, 0.7)
+
+  # Paper buttons with ink text; the others are the palette's lighter tones
+  color-text-button: "#14130E"
+  color-text-button-error: "#14130E"
+  color-text-button-warning: "#14130E"
+  color-background-button-primary: "#EFEDE8"
+  color-background-button-secondary: "#BDB9AE"
+  color-background-button-bulk: "#BDB9AE"
+  # Cancel and other quiet buttons: a step off the panel, with the text colour (the second needs a newer changedetection.io)
+  color-background-button-cancel: "#3F3D33"
+  color-text-button-cancel: "#EFEDE8"
+  color-background-button-green: "#9CC2A6"
+  color-background-button-success: "#9CC2A6"
+  color-background-button-red: "#E59B88"
+  color-background-button-error: "#E59B88"
+  color-background-button-warning: "#E59B88"
+  color-background-button-tag: "#A7A49A"
+  color-background-button-tag-active: "#EFEDE8"
+  color-background-snapshot-age: "#2E2716"
+  color-error-background-snapshot-age: "#E59B88"
+  color-error-text-snapshot-age: "#14130E"
+
+  color-background-toast: "#26251F"
+  color-toast-success: "#9CC2A6"
+  color-toast-error: "#E59B88"
+  color-toast-warning: "#D9B860"
+  color-toast-info: "#9DB4C7"
+
+  color-stock-in: "#9CC2A6"
+  color-stock-out: "#E59B88"
+  color-price-graph-band: rgba(167, 164, 154, 0.14)
+  color-background-restock-inline-first: "#14130E"
+  color-background-restock-inline-second: "#14130E"
+  color-border-restock-inline: "#3F3D33"
+  color-text-restock-inline: "#EFEDE8"
+
+  color-text-messages: "#EFEDE8"
+  color-background-messages-message: "#1E2A21"
+  color-background-messages-error: "#33201B"
+  color-background-messages-notice: "#2E2716"
+  color-border-notification: "#3F3D33"
+
+  color-background-checkbox-operations: rgba(30, 28, 22, 0.94)
+  color-text-legend: "#EFEDE8"
+  color-last-checked: "#A7A49A"
+  color-text-footer: "#A7A49A"
+
+  color-text-watch-tag-list: "#A7A49A"
+  color-background-new-watch-form: "#1E1C16"
+  color-background-new-watch-input: "#14130E"
+  color-background-new-watch-input-transparent: rgba(20, 19, 14, 0.6)
+
+  color-border-input: "#3F3D33"
+  color-shadow-input: rgba(63, 61, 51, 0.6)
+  color-background-input: "#14130E"
+  color-text-input-description: "#A7A49A"
+  color-text-input-placeholder: "#A7A49A"
+
+  color-text-menu-heading: "#EFEDE8"
+  color-text-menu-link: "#A7A49A"
+  color-background-menu-link-hover: "#14130E"
+  color-text-menu-link-hover: "#EFEDE8"
+  color-shadow-jump: "#3F3D33"
+  color-icon-github: "#EFEDE8"
+
+  color-sidebar-bg: "#1E1C16"
+  # The rail at rest: a panel with an edge (needs a changedetection.io that has these two)
+  color-background-rail: "#1E1C16"
+  color-border-rail: rgba(63, 61, 51, 0.9)
+  color-sidebar-text: "#EFEDE8"
+  color-sidebar-shadow: 10px 0 30px rgba(0, 0, 0, 0.45)
+  color-sidebar-item-hover-bg: "#14130E"
+  color-sidebar-item-active-bg: "#2E2716"
+  color-background-drawer-badge: "#2E2716"
+
+  color-watch-state-same: "#A7A49A"
+  color-watch-state-changed: "#D9B860"
+  color-watch-state-error: "#E59B88"
+  color-watch-table-error: "#E59B88"
+  color-error: "#E59B88"
+  color-watch-state-paused: "#A7A49A"
+  color-watch-state-queued: "#9DB4C7"
+  color-watch-state-checking: "#9CC2A6"

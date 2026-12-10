@@ -1,0 +1,18 @@
+@use 'settings' as *;
+
+// Text picked out with the pointer: the browser's own is a system blue, which is not a colour of this skin.
+// Here it is a highlighter in the skin's gold over the ink, a lighter wash on paper and a deeper one in the dark,
+// so what is selected reads as marked on the page, not as a control.
+#{$skin} {
+  ::selection {
+    background: #e8d9a6;
+    color: #26251f;
+  }
+
+  @include dark {
+    ::selection {
+      background: #5c4a1c;
+      color: #efede8;
+    }
+  }
+}

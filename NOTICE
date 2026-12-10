@@ -1,0 +1,29 @@
+changedetection.io-skin-bookstyle
+Copyright Leigh Morresi and the changedetection.io contributors
+
+The skin (its YAML file and Python package) is licensed under the Apache License, Version 2.0 (LICENSE).
+
+It ships three typefaces, each under the SIL Open Font License, Version 1.1. They are separate works
+that keep their own licence, the Apache-2.0 licence above does not apply to them. The licence text of
+each is beside the font files in cdio_skin_bookstyle/skins/bookstyle/.
+
+  Hanken Grotesk
+    Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
+    Licence: OFL-HankenGrotesk.txt
+    Files: hanken-grotesk.woff2
+    Changed: cut down to the Latin, Greek and Cyrillic character sets, repacked as WOFF2.
+
+  Newsreader
+    Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+    Licence: OFL-Newsreader.txt
+    Files: newsreader.woff2, newsreader-italic.woff2
+    Changed: cut down to the Latin, Greek and Cyrillic character sets, repacked as WOFF2.
+
+  IBM Plex Mono
+    Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex"
+    Licence: OFL-IBMPlexMono.txt
+    Files: ibm-plex-mono.woff2, ibm-plex-mono-medium.woff2
+    Changed: nothing. The original fonts repacked as WOFF2, with every glyph, as the reserved
+    font name asks of anything that keeps the name.
+
+The name "changedetection.io" and its logo are not covered by either licence.

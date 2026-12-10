@@ -1,0 +1,20 @@
+@use 'settings' as *;
+
+// Buttons are the app's size (the variables in bookstyle.yml), a form's Save included: its disk icon is as
+// tall as its word, so it is no taller than Delete or Clone beside it.
+#{$skin} {
+  .pure-button.has-btn-icon svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  // Adding a watch: the button is as tall as the address field it ends, no taller
+  @media only screen and (min-width: 760px) {
+    #new-watch-form #add-watch-go {
+      align-self: stretch;
+      height: auto;
+      min-height: 0;
+      padding-block: 0;
+    }
+  }
+}

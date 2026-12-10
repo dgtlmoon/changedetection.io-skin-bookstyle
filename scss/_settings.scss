@@ -1,0 +1,15 @@
+// The page with this skin on
+$skin: 'html[data-skin="bookstyle"]';
+
+// Dark mode, the three states changedetection.io has: picked, or "auto" on a device that is dark
+@mixin dark {
+  &[data-darkmode='true'] {
+    @content;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &[data-darkmode='auto'] {
+      @content;
+    }
+  }
+}

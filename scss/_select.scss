@@ -1,0 +1,82 @@
+@use 'settings' as *;
+
+// Drop-down lists. The list a browser opens is its own (the system's colours, a blue bar on the pointed-at
+// option) unless the page asks for the kind it can style, which this does. Where a browser has no such kind
+// the whole block is skipped and the list is the browser's, as it is without this skin.
+// The option chosen is ink on paper turned round, the same as a ticked box or radio button.
+@supports (appearance: base-select) {
+  #{$skin} select:not([multiple]):not([size]) {
+    &,
+    &::picker(select) {
+      appearance: base-select;
+    }
+
+    // The closed field keeps the place and size the app gives it (a block in some forms, in the line in
+    // others), so the arrow is not laid out after the words, where it could wrap under them: it is pinned to
+    // the field's right edge, and stays still when the list opens
+    position: relative;
+    padding-right: 2.2em;
+    // One line, whatever is chosen: a long choice is cut off at the arrow in place of wrapping out of the field
+    // (the open list shows every choice whole)
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+
+    // The arrow fills the field's right end, in the field's own colour: a choice too long for the field ends
+    // at it, it does not run on underneath
+    &::picker-icon {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      // 2.2em of the field's, in this smaller size
+      width: 3.14em;
+      // The field's own inner shade and corners carry on across it
+      box-shadow: inherit;
+      border-radius: inherit;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: inherit;
+      color: var(--color-text-input-description);
+      font-size: 0.7em;
+    }
+
+    &::picker(select) {
+      margin-block: 4px;
+      padding: 4px;
+      border: 1px solid var(--color-border-panel);
+      border-radius: 10px;
+      background: var(--color-background-input);
+      color: var(--color-text-input);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      // As wide as the field at least, and as its longest choice needs
+      min-width: anchor-size(width);
+      white-space: nowrap;
+    }
+
+    option {
+      padding: 0.4em 0.75em;
+      border-radius: 6px;
+      // Its own tick is not needed, the chosen one is the filled one
+      &::checkmark {
+        display: none;
+      }
+
+      &:hover,
+      &:focus-visible {
+        background: color-mix(in srgb, var(--color-accent-input) 12%, transparent);
+        outline: none;
+      }
+
+      &:checked {
+        background: var(--color-accent-input);
+        color: var(--color-background-input);
+      }
+    }
+  }
+}

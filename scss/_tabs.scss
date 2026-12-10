@@ -1,0 +1,54 @@
+@use 'settings' as *;
+
+// Tabs: outlined like the panel they open. The panel's top line runs under the closed tabs, the open tab
+// covers it along its own width, so tab and panel are one surface. The open one is lifted a little.
+#{$skin} {
+  --bookstyle-tab-lift: 0 -5px 16px rgba(38, 37, 31, 0.12);
+
+  @include dark {
+    --bookstyle-tab-lift: 0 -6px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  .tabs ul li {
+    position: relative;
+    border-top-left-radius: 9px;
+    border-top-right-radius: 9px;
+    // Inside the tab (left, top, right), so a tab keeps its size
+    box-shadow: inset 1px 0 0 var(--color-border-panel), inset -1px 0 0 var(--color-border-panel),
+      inset 0 1px 0 var(--color-border-panel);
+    // Nothing of a shadow under the tab, where the panel is
+    clip-path: inset(-3rem -3rem -1px -3rem);
+
+    &.active {
+      z-index: 1;
+      // A little taller than the closed ones: light on light it otherwise reads as the smaller tab. Upwards
+      // only, and its label stays on the line of the others
+      margin-top: -3px;
+      padding-top: 3px;
+      box-shadow: inset 1px 0 0 var(--color-border-panel), inset -1px 0 0 var(--color-border-panel),
+        inset 0 1px 0 var(--color-border-panel), var(--bookstyle-tab-lift);
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 1px;
+        right: 1px;
+        bottom: -1px;
+        height: 1px;
+        background: var(--color-background);
+      }
+    }
+  }
+
+  // The history page's tabs are the last thing in its bar, which scrolls what does not fit in it: a line
+  // hanging 1px below the open tab gave the whole bar a scroll bar
+  #diff-header .tabs ul li.active::after {
+    bottom: 0;
+  }
+
+  // The first tab stands on the panel's corner
+  .edit-form .tabs ~ .inner {
+    border-top-color: var(--color-border-panel);
+    border-top-left-radius: 0;
+  }
+}

@@ -1,0 +1,8 @@
+# Keeps the actions of the workflows current. It cannot follow changedetection.io itself: the skin does not
+# depend on it as a package, see .github/workflows/test.yml for how new releases get tested.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

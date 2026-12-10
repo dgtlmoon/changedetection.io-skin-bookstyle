@@ -1,0 +1,48 @@
+@use 'settings' as *;
+
+// Group labels keep each group's own colours, they are how a group is told apart at a glance. The skin only
+// gives them its shape: small pills in the text font, close together.
+#{$skin} {
+  .watch-table .watch-tag-list {
+    margin-left: 5px;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-family: var(--font-family-base);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  // What kind of watch it is, not a group: outlined, no colour of its own (it carries one in its style)
+  .watch-table .processor-badge {
+    background: transparent !important;
+    color: var(--color-watch-table-quiet-text) !important;
+    border: 1px solid var(--color-border-table-cell);
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-family: var(--font-family-base);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  // The group filter above the list: the same pills a size up, in the groups' colours. The open one is
+  // ringed, since a coloured pill cannot also turn dark to say so
+  #watch-list-form .button-tag {
+    margin-right: 3px;
+    border-radius: 999px;
+    padding: 0.4em 0.95em;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-shadow: none;
+
+    &.active {
+      font-weight: 500;
+      outline: 2px solid var(--color-text-on-page);
+      outline-offset: 1px;
+    }
+  }
+}

@@ -1,0 +1,65 @@
+@use 'settings' as *;
+
+// Tick boxes and radio buttons in dark mode. The browser's own are a mid grey on the dark page and hard to
+// find, so here they are drawn: a warm gold line round a near-black box, and gold for the tick or the dot.
+// (Light mode keeps the browser's, in ink, by the app's accent colour variable.)
+$line: #E0B354;
+$well: #0B0A07;
+
+#{$skin} {
+  @include dark {
+    input[type='checkbox'],
+    input[type='radio'] {
+      appearance: none;
+      // A box of its own size wherever it is: in a form the app has it inline, where a width means nothing
+      display: inline-block;
+      box-sizing: border-box;
+      flex: 0 0 auto;
+      width: 1.05rem;
+      min-width: 1.05rem;
+      height: 1.05rem;
+      padding: 0;
+      margin: 0 0.15em;
+      border: 1.5px solid $line;
+      border-radius: 4px;
+      background: $well center / 100% 100% no-repeat;
+      vertical-align: middle;
+      cursor: pointer;
+
+      &:hover {
+        box-shadow: 0 0 0 3px rgba($line, 0.18);
+      }
+
+      // In gold too, in place of the browser's blue ring
+      &:focus,
+      &:focus-visible {
+        outline: 1px solid rgba($line, 0.55);
+        outline-offset: 2px;
+        box-shadow: none;
+      }
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+    }
+
+    // The tick, a drawing written out here (a skin's stylesheet may not fetch one)
+    input[type='checkbox']:checked {
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxNiAxNic+PHBhdGggZD0nTTMuNSA4LjVsMyAzIDYtNycgZmlsbD0nbm9uZScgc3Ryb2tlPScjRTBCMzU0JyBzdHJva2Utd2lkdGg9JzIuMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+');
+    }
+
+    input[type='checkbox']:indeterminate {
+      background-image: linear-gradient($line, $line);
+      background-size: 60% 2px;
+    }
+
+    input[type='radio'] {
+      border-radius: 50%;
+
+      &:checked {
+        background-image: radial-gradient(circle, $line 0 38%, transparent 42%);
+      }
+    }
+  }
+}

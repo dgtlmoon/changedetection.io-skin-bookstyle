@@ -1,0 +1,18 @@
+// The skin's own stylesheet: what the variables of bookstyle.yml do not reach.
+//
+// Built into cdio_skin_bookstyle/skins/bookstyle/skin.css with `npm run build`, and that file is what ships.
+// changedetection.io checks it before serving it, so in here: no @import of an address, no url() other than a
+// data: image, and no backslash escapes (write the character itself). Colours come from the variables, so
+// light and dark need nothing extra.
+//
+// Every rule sits under the skin's own attribute, the app's markup is what the selectors name - it can change
+// between versions of changedetection.io, the workflow in .github tests the skin against each.
+
+@use 'tabs';
+@use 'buttons';
+@use 'watch-list';
+@use 'labels';
+@use 'add-form';
+@use 'select';
+@use 'checks';
+@use 'selection';

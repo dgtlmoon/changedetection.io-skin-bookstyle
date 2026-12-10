@@ -1,0 +1,38 @@
+@use 'settings' as *;
+
+// The quick add form is the app's own wide row (address, group, button). The skin's part: the form and the list
+// under it share one width and keep it on a very wide screen, and the form has more room inside.
+@media only screen and (min-width: 768px) {
+  #{$skin} body.blueprint-watchlist {
+    // (the column is the app's wrapper of the two; the two themselves are named for an app without it)
+    #watchlist-column,
+    #add-watch-ui,
+    #watch-list-box {
+      display: block;
+      width: 100%;
+      max-width: 1320px;
+      box-sizing: border-box;
+    }
+
+    #new-watch-form {
+      column-gap: 14px;
+      padding: 20px 22px;
+    }
+
+    #new-watch-form label[for='url'],
+    #new-watch-form #quick-watch-group > label {
+      // Small capitals, as the list's column headings are
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+  }
+}
+
+// The skin's own fixed-width letters stand in the middle of their line: the address field's text is not moved
+// down as the app moves its own
+#{$skin} #add-watch-ui #add-watch-url-row > input {
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+}

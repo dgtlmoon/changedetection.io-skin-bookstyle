@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]  # 77+ for the SPDX license string
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "changedetection.io-skin-bookstyle"
+version = "0.1.0"
+description = "Bookstyle - the bookish redesign of changedetection.io as a skin: quiet paper and ink, one gold accent"
+readme = "README.md"
+license = "Apache-2.0 AND OFL-1.1"
+license-files = ["LICENSE", "NOTICE", "cdio_skin_bookstyle/skins/bookstyle/OFL-*.txt"]
+authors = [{ name = "Leigh Morresi and the changedetection.io contributors" }]
+requires-python = ">=3.11"
+keywords = ["changedetection.io", "skin", "theme"]
+classifiers = [
+    "Environment :: Web Environment",
+    "Programming Language :: Python :: 3",
+]
+# No dependency on changedetection.io itself: install this into the same environment that runs it.
+# It needs a changedetection.io with skins (plugin API 0.9.0 or newer).
+dependencies = []
+
+[project.urls]
+Homepage = "https://changedetection.io"
+
+# This is what makes changedetection.io load the package at startup
+[project.entry-points.changedetectionio]
+cdio_skin_bookstyle = "cdio_skin_bookstyle"
+
+[tool.setuptools]
+packages = ["cdio_skin_bookstyle"]
+
+[tool.setuptools.package-data]
+cdio_skin_bookstyle = ["skins/*.yml", "skins/*/*.woff2", "skins/*/*.css", "skins/*/*.svg", "skins/*/*.png", "skins/*/OFL-*.txt"]

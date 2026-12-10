@@ -1,0 +1,93 @@
+name: Test the skin with changedetection.io
+
+# Against changedetection.io's own images: :dev (built from every commit on its master branch) and :latest
+# (the newest release). The skin has to pass that version's own checks, and be served by it.
+#
+# Nothing tells this repository when changedetection.io makes a release, and Dependabot only follows what a
+# project depends on (this one depends on nothing). So it asks every day instead: a new release is tested
+# within a day of the image being published, a change on master the same.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Every day: a variable the skin sets may have been renamed or removed in changedetection.io since
+    - cron: '17 5 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  test-skin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      # One failing does not hide the result of the other
+      fail-fast: false
+      matrix:
+        tag: [dev, latest]
+    name: test-skin (changedetection.io:${{ matrix.tag }})
+    env:
+      CDIO_IMAGE: dgtlmoon/changedetection.io:${{ matrix.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: The built stylesheet is what scss/ builds
+        run: |
+          npm ci
+          npm run build
+          git diff --exit-code -- cdio_skin_bookstyle/skins/bookstyle/skin.css
+
+      - name: Start changedetection.io with the skin installed
+        run: |
+          docker pull "$CDIO_IMAGE"
+          # Which build this was, for when a run that passed yesterday fails today
+          docker image inspect "$CDIO_IMAGE" --format 'Image {{index .RepoDigests 0}}, created {{.Created}}'
+          # EXTRA_PACKAGES is how a package is added to the official image: pip installs it at startup.
+          # A copy is mounted, pip builds in the directory it is given.
+          cp -r "$GITHUB_WORKSPACE" /tmp/skin
+          docker run -d --name cdio -p 5000:5000 -v /tmp/skin:/skin -e EXTRA_PACKAGES=/skin "$CDIO_IMAGE"
+          for i in $(seq 1 60); do
+            if curl -sf -o /dev/null http://127.0.0.1:5000/; then echo "up after ${i}s"; exit 0; fi
+            sleep 1
+          done
+          echo "changedetection.io did not start"
+          docker logs cdio
+          exit 1
+
+      - name: The skin passes changedetection.io's own checks
+        run: docker exec -e PYTHONPATH=/app:/usr/local cdio python /skin/tests/test_skin.py
+
+      - name: The stylesheet and the fonts are served
+        run: |
+          set -e
+          curl -sf http://127.0.0.1:5000/skin/bookstyle/skin.css -o skin.css
+          grep -q 'html\[data-skin="bookstyle"\]' skin.css
+          grep -q -- '--color-background-page:' skin.css
+          # The skin's own stylesheet, as CSS
+          type=$(curl -sf -o own.css -w '%{content_type}' http://127.0.0.1:5000/static/skinasset/bookstyle/skin.css)
+          echo "skin-css: $type"
+          test "$type" = "text/css; charset=utf-8"
+          grep -q 'html\[data-skin=bookstyle\]' own.css
+          for font in hanken-grotesk.woff2 newsreader.woff2 newsreader-italic.woff2 ibm-plex-mono.woff2 ibm-plex-mono-medium.woff2; do
+            type=$(curl -sf -o /dev/null -w '%{content_type}' "http://127.0.0.1:5000/static/skinasset/bookstyle/$font")
+            echo "$font: $type"
+            test "$type" = "font/woff2"
+          done
+          # Only what the skin declares is served, the licence text beside the fonts is not
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5000/static/skinasset/bookstyle/OFL-Newsreader.txt)
+          test "$code" = "404"
+
+      - name: The skin is offered in Settings
+        run: |
+          curl -sf http://127.0.0.1:5000/settings -o settings.html
+          grep -q 'value="bookstyle"' settings.html
+
+      - name: changedetection.io's log
+        if: always()
+        run: docker logs cdio 2>&1 | tail -n 80
