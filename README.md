@@ -4,6 +4,9 @@ The "bookish" look for [changedetection.io](https://changedetection.io): quiet p
 gold accent, Newsreader for headings, Hanken Grotesk for text and IBM Plex Mono for code and addresses.
 Light and dark.
 
+Available as a pip package [https://pypi.org/project/changedetection.io-skin-bookstyle
+](https://pypi.org/project/changedetection.io-skin-bookstyle)
+
 ![The watch list, light](https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-bookstyle/master/docs/watch-list-light.png)
 ![The watch list, dark](https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-bookstyle/master/docs/watch-list-dark.png)
 
