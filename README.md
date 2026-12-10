@@ -14,7 +14,7 @@ the skin's own, built from `scss/`. There is no markup or script in it, and it l
 
 ## Install
 
-It needs a changedetection.io whose skins can bring a stylesheet (the `:dev` image once that has it, or the release after 0.71.2).
+It needs changedetection.io 0.71.2 or newer (the first release whose skins can bring a stylesheet). On an older one the skin is not offered in Settings, and the log says why.
 
 With pip, into the same environment that runs changedetection.io, then restart it:
 

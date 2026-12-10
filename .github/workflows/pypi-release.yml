@@ -1,0 +1,75 @@
+name: Publish to PyPI
+
+# A pushed tag that is the version (0.1.1, or v0.1.1) builds the package and uploads it to PyPI.
+# The upload is PyPI "trusted publishing": no token is kept here, PyPI is told once which repository,
+# workflow file (pypi-release.yml) and environment (release) may publish the project.
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+*'
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: The tag is the version of the package
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          in_pyproject=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          in_package=$(sed -n "s/^__version__ = '\(.*\)'.*/\1/p" cdio_skin_bookstyle/__init__.py)
+          echo "tag $tag, pyproject.toml $in_pyproject, cdio_skin_bookstyle/__init__.py $in_package"
+          test "$tag" = "$in_pyproject"
+          test "$tag" = "$in_package"
+
+      - name: Build the sdist and the wheel
+        run: |
+          python -m pip install build twine
+          python -m build
+          twine check --strict dist/*
+
+      - name: The wheel has the skin in it
+        run: |
+          python - <<'EOF'
+          import glob, zipfile
+          names = zipfile.ZipFile(glob.glob('dist/*.whl')[0]).namelist()
+          for needed in ('__init__.py', 'skins/bookstyle.yml', 'skins/bookstyle/skin.css', 'skins/bookstyle/newsreader.woff2'):
+              assert f'cdio_skin_bookstyle/{needed}' in names, f'{needed} is not in the wheel'
+          print('\n'.join(names))
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+          if-no-files-found: error
+
+  publish-to-pypi:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: release
+      url: https://pypi.org/p/changedetection.io-skin-bookstyle
+    permissions:
+      id-token: write  # for trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

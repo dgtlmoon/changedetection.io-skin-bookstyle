@@ -16,9 +16,8 @@ classifiers = [
     "Environment :: Web Environment",
     "Programming Language :: Python :: 3",
 ]
-# No dependency on changedetection.io itself: install this into the same environment that runs it.
-# It needs a changedetection.io with skins (plugin API 0.9.0 or newer).
-dependencies = []
+# 0.71.2 is the first changedetection.io whose skins can bring a stylesheet, which this one does.
+dependencies = ["changedetection.io>=0.71.2"]
 
 [project.urls]
 Homepage = "https://changedetection.io"

@@ -29,6 +29,21 @@ def _contrast(foreground, background):
     return (lighter + 0.05) / (darker + 0.05)
 
 
+def test_skin_is_not_offered_to_an_older_app():
+    """Under MINIMUM_APP_VERSION the package registers nothing, so the skin is not in Settings."""
+    import changedetectionio
+    import cdio_skin_bookstyle
+    assert cdio_skin_bookstyle.register_skins()
+    real = changedetectionio.__version__
+    changedetectionio.__version__ = '0.71.1'
+    try:
+        assert cdio_skin_bookstyle.register_skins() is None
+        assert (SKIN_ID, 'Bookstyle') not in _skins().available_skins()
+    finally:
+        changedetectionio.__version__ = real
+    assert (SKIN_ID, 'Bookstyle') in _skins().available_skins()
+
+
 def test_app_finds_the_skin_through_the_package():
     assert (SKIN_ID, 'Bookstyle') in _skins().available_skins()
 
